@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplicação - Mentoria Next Level | Juliano Bianchesi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .intro {
+            padding: 40px 30px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .intro h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .intro p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            color: #555;
+        }
+
+        .checklist {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .checklist li {
+            margin: 10px 0;
+            padding-left: 10px;
+            font-size: 1em;
+        }
+
+        .form-container {
+            padding: 40px 30px;
+        }
+
+        .form-section {
+            margin-bottom: 50px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .section-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+
+        .section-header h3 {
+            color: #1e3c72;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.95em;
+        }
+
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .hint {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .checkbox-group {
+            margin: 10px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #e9ecef;
+        }
+
+        .checkbox-item input[type="checkbox"],
+        .checkbox-item input[type="radio"] {
+            margin-right: 10px;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .alert-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .alert-box p {
+            color: #856404;
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+
+        .footer-section {
+            background: #f8f9fa;
+            padding: 40px 30px;
+            border-top: 3px solid #667eea;
+        }
+
+        .footer-section h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .footer-section li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.2em;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .progress-bar {
+            position: sticky;
+            top: 0;
+            height: 5px;
+            background: #e0e0e0;
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .header .subtitle {
+                font-size: 0.95em;
+            }
+
+            .intro, .form-container, .footer-section {
+                padding: 25px 20px;
+            }
+
+            .section-header h3 {
+                font-size: 1.2em;
+            }
+
+            .btn-submit {
+                width: 100%;
+                padding: 16px 30px;
+                font-size: 1em;
+            }
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85em;
+            color: #95a5a6;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        input.error, textarea.error, select.error {
+            border-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>APLICAÇÃO PARA MENTORIA EXECUTIVA</h1>
+            <p class="subtitle">Next Level - Juliano Bianchesi</p>
+            <span class="badge">⚠️ Apenas 8 Vagas por Turma - Processo Seletivo</span>
+        </div>
+
+        <!-- INTRODUÇÃO -->
+        <div class="intro">
+            <h2>Se você chegou até aqui, já demonstrou que é diferente da maioria.</h2>
+            <p>A maioria dos profissionais <strong>espera</strong> por reconhecimento.<br>
+            Você está <strong>buscando ativamente</strong> acelerar sua carreira.</p>
+            
+            <p>Mas preciso ser honesto com você:</p>
+            <p><strong>Esta mentoria não é para todo mundo.</strong></p>
+            
+            <p>Nos últimos 18 anos transformei 340+ carreiras executivas. E aprendi que resultados extraordinários vêm de pessoas extraordinariamente comprometidas.</p>
+            
+            <p>Por isso, <strong>eu seleciono pessoalmente cada mentorado.</strong></p>
+            
+            <div class="checklist">
+                <p style="font-weight: 600; margin-bottom: 15px;">As melhores aplicações são aquelas onde vejo claramente:</p>
+                <ul>
+                    <li>✅ Onde você está</li>
+                    <li>✅ Onde quer chegar</li>
+                    <li>✅ Por que agora é o momento</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 20px;"><strong>Tempo estimado:</strong> 10-15 minutos<br>
+            <strong>Retorno:</strong> Até 48 horas úteis</p>
+        </div>
+
+        <!-- FORMULÁRIO -->
+        <form id="applicationForm" class="form-container">
+            
+            <!-- SEÇÃO 1: PERFIL PROFISSIONAL -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-icon">📊</span>
+                    <h3>Seção 1: Perfil Profissional Atual</h3>
+                </div>
+
+                <div class="form-group">
+                    <label>Nome Completo <span class="required">*</span></label>
+                    <input type="text" name="nome" required>
+                    <span class="error-message">Por favor, preencha seu nome completo</span>
+                </div>
+
+                <div class="form-group">
+                    <label>E-mail <span class="required">*</span></label>
+                    <input type="email" name="email" required>
+                    <span class="error-message">Por favor, insira um e-mail válido</span>
+                </div>
+
+                <div class="form-group">
+                    <label>WhatsApp (com DDD) <span class="required">*</span></label>
+                    <input type="tel" name="whatsapp" placeholder="(11) 99999-9999" required>
+                    <span class="error-message">Por favor, insira um WhatsApp válido</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Cidade/Estado <span class="required">*</span></label>
+                    <input type="text" name="cidade" placeholder="Ex: São Paulo/SP" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual sua posição profissional ATUAL? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="checkbox-item">
+                            <input type="radio" name="posicao_atual" value="analista" id="pos1" required>
+                            <label for="pos1">Analista/Especialista (Operacional/Técnico)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="posicao_atual" value="coordenador" id="pos2">
+                            <label for="pos2">Coordenador/Supervisor (Primeira linha de gestão)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="posicao_atual" value="gerente" id="pos3">
+                            <label for="pos3">Gerente (Gestão intermediária)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Há quanto tempo está nesta posição? <span class="required">*</span></label>
+                    <select name="tempo_posicao" required>
+                        <option value="">Selecione...</option>
+                        <option value="menos_1">Menos de 1 ano</option>
+                        <option value="1_2">1 a 2 anos</option>
+                        <option value="3_4">3 a 4 anos</option>
+                        <option value="mais_5">Mais de 5 anos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual sua faixa salarial ATUAL (mensal bruta)? <span class="required">*</span></label>
+                    <select name="salario_atual" required>
+                        <option value="">Selecione...</option>
+                        <option value="5_7">R$5.000 - R$7.000</option>
+                        <option value="7_10">R$7.000 - R$10.000</option>
+                        <option value="10_15">R$10.000 - R$15.000</option>
+                        <option value="15_20">R$15.000 - R$20.000</option>
+                        <option value="acima_20">Acima de R$20.000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Área de atuação <span class="required">*</span></label>
+                    <select name="area" required>
+                        <option value="">Selecione...</option>
+                        <option value="comercial">Comercial/Vendas</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="operacoes">Operações/Logística</option>
+                        <option value="ti">Tecnologia/TI</option>
+                        <option value="rh">Recursos Humanos</option>
+                        <option value="financas">Finanças/Controladoria</option>
+                        <option value="admin">Administrativa</option>
+                        <option value="outra">Outra</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: OBJETIVOS -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-icon">🎯</span>
+                    <h3>Seção 2: Objetivos e Ambições</h3>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual cargo você deseja conquistar nos PRÓXIMOS 6 MESES? <span class="required">*</span></label>
+                    <input type="text" name="cargo_desejado" placeholder='Ex: "Gerente Regional de Vendas"' required minlength="10">
+                    <p class="hint">Seja específico sobre o cargo que você almeja</p>
+                    <span class="error-message">Por favor, seja mais específico (mínimo 10 caracteres)</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual seria seu salário IDEAL neste novo cargo? <span class="required">*</span></label>
+                    <select name="salario_ideal" required>
+                        <option value="">Selecione...</option>
+                        <option value="12_15">R$12.000 - R$15.000</option>
+                        <option value="15_20">R$15.000 - R$20.000</option>
+                        <option value="20_30">R$20.000 - R$30.000</option>
+                        <option value="30_50">R$30.000 - R$50.000</option>
+                        <option value="acima_50">Acima de R$50.000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>POR QUÊ você quer este cargo especificamente? (Seja sincero) <span class="required">*</span></label>
+                    <textarea name="porque_cargo" required minlength="100" maxlength="1000"></textarea>
+                    <div class="char-counter"><span id="counter1">0</span>/1000 caracteres (mínimo 100)</div>
+                    <span class="error-message">Por favor, desenvolva melhor sua resposta (mínimo 100 caracteres)</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual seria o IMPACTO REAL de conseguir esta promoção na sua vida? <span class="required">*</span></label>
+                    <textarea name="impacto_promocao" required minlength="100" maxlength="1000"></textarea>
+                    <p class="hint">Pense além do salário. Pense em reconhecimento, segurança, liberdade, família, propósito...</p>
+                    <div class="char-counter"><span id="counter2">0</span>/1000 caracteres (mínimo 100)</div>
+                    <span class="error-message">Por favor, desenvolva melhor sua resposta (mínimo 100 caracteres)</span>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: BLOQUEIOS -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-icon">🚧</span>
+                    <h3>Seção 3: Bloqueios e Frustrações</h3>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual sua MAIOR FRUSTRAÇÃO profissional neste momento? <span class="required">*</span></label>
+                    <textarea name="maior_frustracao" required minlength="80" maxlength="800"></textarea>
+                    <div class="char-counter"><span id="counter3">0</span>/800 caracteres (mínimo 80)</div>
+                    <span class="error-message">Por favor, seja mais específico (mínimo 80 caracteres)</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Marque TODAS as situações que você JÁ VIVEU:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="situacoes[]" value="promovidos_antes" id="sit1">
+                            <label for="sit1">Ver pessoas menos qualificadas sendo promovidas antes de mim</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="situacoes[]" value="ignorado_reunioes" id="sit2">
+                            <label for="sit2">Ser ignorado em reuniões estratégicas mesmo tendo boas ideias</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="situacoes[]" value="elogios_sem_promocao" id="sit3">
+                            <label for="sit3">Receber elogios pelo trabalho mas não ser considerado para liderança</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="situacoes[]" value="trabalho_mais" id="sit4">
+                            <label for="sit4">Sentir que trabalho mais que os outros mas ganho menos</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="situacoes[]" value="executor" id="sit5">
+                            <label for="sit5">Ser visto apenas como "executor" e não como "estrategista"</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="situacoes[]" value="comunicar_valor" id="sit6">
+                            <label for="sit6">Não saber como "me vender" ou comunicar meu valor</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" name="situacoes[]" value="medo_cobrar" id="sit7">
+                            <label for="sit7">Ter medo de cobrar a promoção que mereço</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Na sua opinião, qual é o PRINCIPAL BLOQUEIO que te impede de ser promovido? <span class="required">*</span></label>
+                    <select name="principal_bloqueio" required>
+                        <option value="">Selecione...</option>
+                        <option value="visibilidade">Falta de visibilidade perante líderes decisores</option>
+                        <option value="politica">Não sei "jogar o jogo político" corporativo</option>
+                        <option value="foco_execucao">Foco demais em execução, pouco em estratégia</option>
+                        <option value="comunicar">Dificuldade em comunicar meu valor</option>
+                        <option value="network">Não tenho network interno influente</option>
+                        <option value="oportunidades">Não sei identificar as oportunidades certas</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Última vez que você teve uma conversa SÉRIA sobre seu plano de carreira com seu gestor direto? <span class="required">*</span></label>
+                    <select name="conversa_gestor" required>
+                        <option value="">Selecione...</option>
+                        <option value="4_semanas">Nas últimas 4 semanas</option>
+                        <option value="3_meses">Nos últimos 3 meses</option>
+                        <option value="6_meses">Nos últimos 6 meses</option>
+                        <option value="1_ano">Há mais de 1 ano</option>
+                        <option value="nunca">Nunca tive essa conversa de verdade</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 4: MINDSET -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-icon">💡</span>
+                    <h3>Seção 4: Mindset e Comprometimento</h3>
+                </div>
+
+                <div class="form-group">
+                    <label>Numa escala de 1 a 10, o quanto você está REALMENTE disposto a sair da zona de conforto? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="checkbox-item">
+                            <input type="radio" name="zona_conforto" value="1_3" id="zc1" required>
+                            <label for="zc1">1-3 (Prefiro mudanças graduais e seguras)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="zona_conforto" value="4_6" id="zc2">
+                            <label for="zc2">4-6 (Disposto, mas com cautela)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="zona_conforto" value="7_8" id="zc3">
+                            <label for="zc3">7-8 (Bastante disposto, faço o necessário)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="zona_conforto" value="9_10" id="zc4">
+                            <label for="zc4">9-10 (TOTALMENTE disposto. Farei o que for preciso.)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual é seu PRAZO INTERNO para conquistar esta promoção? <span class="required">*</span></label>
+                    <select name="prazo_interno" required>
+                        <option value="">Selecione...</option>
+                        <option value="3_meses">Nos próximos 3 meses (urgente)</option>
+                        <option value="6_meses">Em até 6 meses (ideal)</option>
+                        <option value="12_meses">Em até 12 meses (aceitável)</option>
+                        <option value="sem_prazo">Sem prazo definido (quando acontecer)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Se você fosse ACEITO nesta mentoria, qual seria seu nível de comprometimento? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="checkbox-item">
+                            <input type="radio" name="comprometimento" value="quando_possivel" id="comp1" required>
+                            <label for="comp1">Faria quando pudesse, sem mudar rotina</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="comprometimento" value="moderado" id="comp2">
+                            <label for="comp2">Me dedicaria moderadamente</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="comprometimento" value="prioridade_alta" id="comp3">
+                            <label for="comp3">Seria uma PRIORIDADE ALTA na minha agenda</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" name="comprometimento" value="principal" id="comp4">
+                            <label for="comp4">Seria minha PRINCIPAL PRIORIDADE de desenvolvimento profissional</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 5: INVESTIMENTO -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-icon">💰</span>
+                    <h3>Seção 5: Capacidade de Investimento</h3>
+                </div>
+
+                <div class="form-group">
+                    <label>Você já investiu em desenvolvimento profissional/coaching/mentoria antes? <span class="required">*</span></label>
+                    <select name="investimento_anterior" required>
+                        <option value="">Selecione...</option>
+                        <option value="nunca">Nunca investi</option>
+                        <option value="ate_1k">Já investi até R$1.000</option>
+                        <option value="1k_5k">Já investi entre R$1.000 - R$5.000</option>
+                        <option value="5k_15k">Já investi entre R$5.000 - R$15.000</option>
+                        <option value="acima_15k">Já investi mais de R$15.000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Pensando no RETORNO que uma promoção executiva traria (aumento salarial de 150-300%), qual seria um investimento JUSTO? <span class="required">*</span></label>
+                    <select name="investimento_justo" required>
+                        <option value="">Selecione...</option>
+                        <option value="ate_3k">Até R$3.000</option>
+                        <option value="3k_7k">R$3.000 - R$7.000</option>
+                        <option value="7k_12k">R$7.000 - R$12.000</option>
+                        <option value="12k_20k">R$12.000 - R$20.000</option>
+                        <option value="acima_20k">Acima de R$20.000 (se resultados comprovados)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Você tem condições de fazer um investimento financeiro AGORA caso seja aprovado? <span class="required">*</span></label>
+                    <select name="condicao_investir" required>
+                        <option value="">Selecione...</option>
+                        <option value="recursos">Sim, tenho recursos disponíveis</option>
+                        <option value="parcelar">Sim, posso parcelar no cartão</option>
+                        <option value="alguns_dias">Precisaria de alguns dias para organizar</option>
+                        <option value="nao">Não tenho como investir no momento</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 6: MOTIVAÇÃO -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-icon">🔥</span>
+                    <h3>Seção 6: Motivação e Auto-Qualificação</h3>
+                </div>
+
+                <div class="form-group">
+                    <label>POR QUÊ VOCÊ deveria ser um dos 8 escolhidos para esta turma? <span class="required">*</span></label>
+                    <textarea name="porque_escolhido" required minlength="150" maxlength="1500"></textarea>
+                    <p class="hint">Essa é sua chance de se destacar. Seja convincente. Me mostre por que você merece uma vaga.</p>
+                    <div class="char-counter"><span id="counter4">0</span>/1500 caracteres (mínimo 150)</div>
+                    <span class="error-message">Por favor, desenvolva melhor sua resposta (mínimo 150 caracteres)</span>
+                </div>
+
+                <div class="form-group">
+                    <label>O que você está disposto a FAZER que a maioria dos profissionais NÃO está? <span class="required">*</span></label>
+                    <textarea name="disposto_fazer" required minlength="100" maxlength="1000"></textarea>
+                    <div class="char-counter"><span id="counter5">0</span>/1000 caracteres (mínimo 100)</div>
+                    <span class="error-message">Por favor, desenvolva melhor sua resposta (mínimo 100 caracteres)</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Complete: "Se eu NÃO conquistar meu cargo executivo nos próximos 12 meses, o custo real na minha vida será..." <span class="required">*</span></label>
+                    <textarea name="custo_nao_conquistar" required minlength="80" maxlength="800"></textarea>
+                    <div class="char-counter"><span id="counter6">0</span>/800 caracteres (mínimo 80)</div>
+                    <span class="error-message">Por favor, complete a frase (mínimo 80 caracteres)</span>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 7: INFORMAÇÕES FINAIS -->
+            <div class="form-section">
+                <div class="section-header">
+                    <span class="section-icon">📌</span>
+                    <h3>Seção 7: Informações Finais</h3>
+                </div>
+
+                <div class="form-group">
+                    <label>Como você conheceu a Mentoria Next Level? <span class="required">*</span></label>
+                    <select name="como_conheceu" required>
+                        <option value="">Selecione...</option>
+                        <option value="instagram">Instagram do Juliano</option>
+                        <option value="linkedin">LinkedIn do Juliano</option>
+                        <option value="indicacao">Indicação de alguém</option>
+                        <option value="webinar">Webinar/Live</option>
+                        <option value="anuncio">Anúncio pago</option>
+                        <option value="google">Busca no Google</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Você tem flexibilidade de agenda para sessões de mentoria online? <span class="required">*</span></label>
+                    <select name="flexibilidade" required>
+                        <option value="">Selecione...</option>
+                        <option value="total">Sim, total flexibilidade</option>
+                        <option value="horarios">Sim, mas apenas em horários específicos</option>
+                        <option value="fora_comercial">Apenas fora do horário comercial</option>
+                        <option value="finais_semana">Apenas aos finais de semana</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Há algo mais que você gostaria que eu soubesse sobre você ou sua situação?</label>
+                    <textarea name="informacoes_adicionais" maxlength="1000"></textarea>
+                    <p class="hint">Campo opcional</p>
+                </div>
+            </div>
+
+            <!-- ALERT BOX FINAL -->
+            <div class="alert-box">
+                <h4>⚠️ IMPORTANTE - LEIA ANTES DE ENVIAR:</h4>
+                <p><strong>Esta não é uma página de vendas. Esta é uma candidatura para uma oportunidade limitada.</strong></p>
+                <p><strong>Apenas 1 em cada 3 aplicantes é aprovado.</strong></p>
+                <p>Analiso pessoalmente cada aplicação buscando profissionais que demonstrem clareza de objetivo, senso de urgência, capacidade de investimento, comprometimento real e momento certo.</p>
+            </div>
+
+            <!-- SUBMIT SECTION -->
+            <div class="submit-section">
+                <button type="submit" class="btn-submit">Enviar Minha Aplicação</button>
+                <p style="margin-top: 20px; color: #7f8c8d; font-size: 0.9em;">
+                    Você receberá retorno em até 48 horas úteis via e-mail/WhatsApp
+                </p>
+            </div>
+        </form>
+
+        <!-- FOOTER INFO -->
+        <div class="footer-section">
+            <h3>Se você for aprovado:</h3>
+            <ul>
+                <li>Receberá um e-mail/WhatsApp em até 48h úteis</li>
+                <li>Agendaremos uma Sessão Estratégica de 30min</li>
+                <li>Nesta sessão, vou avaliar pessoalmente se há fit</li>
+                <li>Se sim, você receberá o convite oficial para a turma</li>
+            </ul>
+            <p style="margin-top: 25px; padding: 20px; background: white; border-radius: 8px; font-weight: 600; color: #1e3c72;">
+                Sua carreira executiva começa com esta decisão.<br>
+                Preencha com honestidade e determinação.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Character counters
+        const textareas = [
+            { element: 'porque_cargo', counter: 'counter1' },
+            { element: 'impacto_promocao', counter: 'counter2' },
+            { element: 'maior_frustracao', counter: 'counter3' },
+            { element: 'porque_escolhido', counter: 'counter4' },
+            { element: 'disposto_fazer', counter: 'counter5' },
+            { element: 'custo_nao_conquistar', counter: 'counter6' }
+        ];
+
+        textareas.forEach(item => {
+            const textarea = document.querySelector(`[name="${item.element}"]`);
+            const counter = document.getElementById(item.counter);
+            
+            if (textarea && counter) {
+                textarea.addEventListener('input', function() {
+                    counter.textContent = this.value.length;
+                });
+            }
+        });
+
+        // Progress bar
+        const form = document.getElementById('applicationForm');
+        const progressBar = document.getElementById('progressBar');
+        
+        function updateProgress() {
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let filled = 0;
+            
+            inputs.forEach(input => {
+                if (input.type === 'radio' || input.type === 'checkbox') {
+                    const name = input.name;
+                    if (form.querySelector(`[name="${name}"]:checked`)) {
+                        filled++;
+                    }
+                } else if (input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+            
+            const progress = (filled / inputs.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        form.addEventListener('input', updateProgress);
+        form.addEventListener('change', updateProgress);
+
+        // Form validation and submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            let isValid = true;
+            const errors = form.querySelectorAll('.error-message');
+            errors.forEach(error => error.style.display = 'none');
+
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            inputs.forEach(input => {
+                input.classList.remove('error');
+            });
+
+            // Validate required fields
+            inputs.forEach(input => {
+                if (input.type === 'radio') {
+                    const name = input.name;
+                    if (!form.querySelector(`[name="${name}"]:checked`)) {
+                        isValid = false;
+                        input.closest('.form-group').querySelector('.error-message').style.display = 'block';
+                    }
+                } else if (input.value.trim() === '') {
+                    isValid = false;
+                    input.classList.add('error');
+                    input.closest('.form-group').querySelector('.error-message').style.display = 'block';
+                } else if (input.hasAttribute('minlength')) {
+                    const minLength = parseInt(input.getAttribute('minlength'));
+                    if (input.value.length < minLength) {
+                        isValid = false;
+                        input.classList.add('error');
+                        input.closest('.form-group').querySelector('.error-message').style.display = 'block';
+                    }
+                }
+            });
+
+            if (isValid) {
+                // Coletar dados do formulário
+                const formData = new FormData(form);
+                const data = {};
+
+                // Converter FormData para objeto JSON
+                for (let [key, value] of formData.entries()) {
+                    // Lidar com checkboxes que podem ter múltiplos valores
+                    if (key.includes('[]')) {
+                        const cleanKey = key.replace('[]', '');
+                        if (!data[cleanKey]) {
+                            data[cleanKey] = [];
+                        }
+                        data[cleanKey].push(value);
+                    } else {
+                        data[key] = value;
+                    }
+                }
+
+                // Desabilitar botão de envio
+                const submitBtn = form.querySelector('.btn-submit');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'ENVIANDO...';
+
+                // WEBHOOK N8N
+                const webhookURL = 'https://api.layermarketing.com.br/webhook/480e196d-63bc-4d21-a668-09bfefe22e36';
+
+                // Enviar para N8N
+                fetch(webhookURL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro ao enviar aplicação');
+                    }
+                    return response.json();
+                })
+                .then(result => {
+                    alert('✅ Aplicação enviada com sucesso! Você receberá um retorno em até 48 horas úteis.');
+                    form.reset();
+                    updateProgress();
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                })
+                .catch(error => {
+                    console.error('Erro:', error);
+                    alert('❌ Erro ao enviar aplicação. Por favor, tente novamente ou entre em contato pelo WhatsApp.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                });
+            } else {
+                alert('Por favor, preencha todos os campos obrigatórios corretamente.');
+                const firstError = form.querySelector('.error, .error-message[style*="display: block"]');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('input, select, textarea').forEach(element => {
+            element.addEventListener('focus', function() {
+                setTimeout(() => {
+                    this.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
+            });
+        });
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+</html>
